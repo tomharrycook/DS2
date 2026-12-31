@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_cre8data",
+  "source_file": "cre8data.sas",
+  "source_blob_sha": "19ed5ed0e5d27c4452b5d0f3ecea721b8b6e37f5",
+  "source_commit": "af72befa63fedcddbfe5bf26d11e011fc459381d",
+  "notes": "Course data setup: the SAS-library data steps of cre8data.sas (banks, SAS_DATETIMES, trials_participants, trials_weight), run unmodified against a scratch library; the Teradata/FedSQL tail is not included."
+}

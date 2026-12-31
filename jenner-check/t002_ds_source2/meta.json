@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ds_source2",
+  "source_file": "ds_source2.sas",
+  "source_blob_sha": "15c5571bec85246a9b705258213958f33f6cab04",
+  "source_commit": "af72befa63fedcddbfe5bf26d11e011fc459381d",
+  "notes": "ds_source2.sas byte-identical; the banks table it reads is created in autoexec.sas from the same data step as cre8data.sas."
+}

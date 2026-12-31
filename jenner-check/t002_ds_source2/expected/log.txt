@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname ds2_sas "%sysfunc(pathname(work))"; /* course library pointed at a scratch location */
+NOTE: Libref DS2_SAS refers to the same physical library as WORK.
+NOTE: Libref DS2_SAS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_1bff72ac0aa24af9b7a5dfb9112dc7e9/work/9c6899e4-2e53-4808-a238-e1272024d406
+3          /* banks table, as created by cre8data.sas */
+4          DATA ds2_sas.banks;
+5              LENGTH Name             $ 26
+6                     Rate               8 ;
+7              INFILE DATALINES   TRUNCOVER DSD DLM=',';
+8              INPUT Name :$26. Rate :??COMMA10.;
+9          datalines4;
+13         ;;;;
+14
+
+NOTE: The data set DS2_SAS.BANKS has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         data _null_;
+16            if _n_ =1 then do;
+17               foo = '**> Starting';
+18               put foo;
+19            end;
+20            set ds2_sas.banks end=last;
+21            put _all_;
+22            if last then do;
+23               bar = '**> I quit!';
+24               put bar;
+25            end;
+26         run;
+**> Starting
+foo=**> Starting last=0 Name=Carolina Bank and Trust Rate=0.0318 bar=  _ERROR_=0 _N_=1
+foo=  last=0 Name=State Savings Bank Rate=0.0321 bar=  _ERROR_=0 _N_=2
+foo=  last=1 Name=National Savings and Trust Rate=0.0328 bar=  _ERROR_=0 _N_=3
+**> I quit!
+
+NOTE: There were 3 observations read from the data set DS2_SAS.BANKS.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

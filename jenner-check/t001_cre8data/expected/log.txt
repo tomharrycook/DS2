@@ -1,0 +1,77 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname ds2_sas "%sysfunc(pathname(work))"; /* course library pointed at a scratch location */
+NOTE: Libref DS2_SAS refers to the same physical library as WORK.
+NOTE: Libref DS2_SAS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_71b58252a9bd4148824e532d0380638f/work/92fc3f4e-e553-4a6d-b9f8-8b935dc25b05
+3
+4          DATA ds2_sas.banks;
+5              LENGTH Name             $ 26
+6                     Rate               8 ;
+7              INFILE DATALINES   TRUNCOVER DSD DLM=',';
+8              INPUT Name :$26. Rate :??COMMA10.;
+9          datalines4;
+13         ;;;;
+14
+
+NOTE: The data set DS2_SAS.BANKS has 3 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15         DATA DS2_SAS.SAS_DATETIMES;
+16            infile DATALINES DSD TRUNCOVER DLM=',';
+17            INPUT
+18                  ID :32.16
+19                  SAS_Date :32.16
+20                  SAS_Time :32.16
+21                  SAS_Datetime :32.16
+22            ;
+23            FORMAT
+24                  ID Z4.
+25                  SAS_Date DATE9.
+26                  SAS_Time TIME.
+27                  SAS_Datetime DATETIME.
+28            ;
+29         DATALINES4;
+33         ;;;;
+34
+
+NOTE: The data set DS2_SAS.SAS_DATETIMES has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         data ds2_sas.trials_participants;
+36         input name $ gender:$1. treatment $;
+37         datalines;
+42         ;
+43
+
+NOTE: The data set DS2_SAS.TRIALS_PARTICIPANTS has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44         data ds2_sas.trials_weight(drop=i);
+45         input date:DATE9. @;
+46         do i = 1 to 4;
+47         input name $ weight @;
+48         output;
+49         end;
+50         /* For brevity, only two dates are listed below */
+51         datalines;
+54         ;
+55
+56
+
+NOTE: The data set DS2_SAS.TRIALS_WEIGHT has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
